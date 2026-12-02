@@ -24,6 +24,7 @@ const { article } = Astro.props;
     <header class="article__header" data-reveal>
       <div class="article__meta">{article.meta}</div>
       <h1 class="article__title">{article.title}</h1>
+      {article.context && <p class="article__context">{article.context}</p>}
     </header>
 
     <img src={article.image} alt="" class="article__image" />
@@ -77,8 +78,19 @@ const { article } = Astro.props;
     line-height: 1.15;
     letter-spacing: -0.015em;
     color: var(--color-green-darkest);
-    margin: 0 0 32px;
+    margin: 0;
     text-wrap: balance;
+  }
+
+  .article__header {
+    margin-bottom: 32px;
+  }
+
+  .article__context {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-body);
+    margin: 16px 0 0;
   }
 
   .article__image {
